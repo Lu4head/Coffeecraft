@@ -1,0 +1,13 @@
+{
+  "itemGroup.coffeecraft": "Example Mod Tab",
+  "block.coffeecraft.example_block": "Example Block",
+  "item.coffeecraft.example_item": "Example Item",
+
+  "coffeecraft.configuration.title": "CoffeeCraft Configs",
+  "coffeecraft.configuration.section.coffeecraft.common.toml": "CoffeeCraft Configs",
+  "coffeecraft.configuration.section.coffeecraft.common.toml.title": "CoffeeCraft Configs",
+  "coffeecraft.configuration.items": "Item List",
+  "coffeecraft.configuration.logDirtBlock": "Log Dirt Block",
+  "coffeecraft.configuration.magicNumberIntroduction": "Magic Number Text",
+  "coffeecraft.configuration.magicNumber": "Magic Number"
+}
