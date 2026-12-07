@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "coffeecraft:block/coffee_wood"
+    },
+    "axis=z": {
+      "model": "coffeecraft:block/coffee_wood_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "coffeecraft:block/coffee_wood_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

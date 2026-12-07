@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coffeecraft:block/coffee_cup"
+    },
+    "facing=east": {
+      "model": "coffeecraft:block/coffee_cup",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coffeecraft:block/coffee_cup",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coffeecraft:block/coffee_cup",
+      "y": 270
+    }
+  }
+}

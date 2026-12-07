@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "coffeecraft:coffee_logs"
+    }
+  ],
+  "result": {
+    "id": "coffeecraft:coffee_planks",
+    "count": 4
+  }
+}

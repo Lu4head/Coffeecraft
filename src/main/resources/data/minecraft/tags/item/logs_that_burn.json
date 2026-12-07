@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "coffeecraft:coffee_log",
+    "coffeecraft:stripped_coffee_log",
+    "coffeecraft:coffee_wood",
+    "coffeecraft:stripped_coffee_wood"
+  ]
+}

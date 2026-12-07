@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#coffeecraft:coffee_tree_tropical",
+  "features": "coffeecraft:coffee_tree_tropical",
+  "step": "vegetal_decoration"
+}

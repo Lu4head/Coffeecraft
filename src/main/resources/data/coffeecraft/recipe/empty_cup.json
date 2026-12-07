@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["C C", " C "],
+  "key": { "C": { "item": "minecraft:clay_ball" } },
+  "result": { "id": "coffeecraft:empty_cup", "count": 3 }
+}

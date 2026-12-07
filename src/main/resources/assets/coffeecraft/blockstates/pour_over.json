@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "coffeecraft:block/pour_over_0"
+    },
+    "stage=cup": {
+      "model": "coffeecraft:block/pour_over_1"
+    },
+    "stage=filtered": {
+      "model": "coffeecraft:block/pour_over_1"
+    },
+    "stage=grounds": {
+      "model": "coffeecraft:block/pour_over_2"
+    },
+    "stage=brewing": {
+      "model": "coffeecraft:block/pour_over_3"
+    },
+    "stage=ready": {
+      "model": "coffeecraft:block/pour_over_4"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "coffeecraft:stripped_coffee_log"
+    }
+  },
+  "result": {
+    "id": "coffeecraft:stripped_coffee_wood",
+    "count": 3
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "coffeecraft:pour_over"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "coffeecraft:empty_cup"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "coffeecraft:pour_over",
+              "properties": {
+                "stage": "1"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "coffeecraft:pour_over",
+              "properties": {
+                "stage": "2"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "coffeecraft:pour_over",
+              "properties": {
+                "stage": "3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "coffeecraft:coffee_cup"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "coffeecraft:pour_over",
+          "properties": {
+            "stage": "4"
+          }
+        }
+      ]
+    }
+  ]
+}

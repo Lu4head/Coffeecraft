@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "coffeecraft:coffee_cherry"
+    }
+  ],
+  "result": {
+    "id": "coffeecraft:fresh_coffee_bean",
+    "count": 2
+  }
+}

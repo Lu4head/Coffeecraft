@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "coffeecraft:block/stripped_coffee_log_top",
+    "side": "coffeecraft:block/stripped_coffee_log"
+  }
+}

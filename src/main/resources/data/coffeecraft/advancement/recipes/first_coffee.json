@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "found_fruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "coffeecraft:coffee_cherry" }]
+      }
+    },
+    "found_beans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "coffeecraft:fresh_coffee_bean" }]
+      }
+    }
+  },
+  "requirements": [["found_fruit", "found_beans"]],
+  "rewards": {
+    "recipes": [
+      "coffeecraft:fresh_coffee_bean",
+      "coffeecraft:coffee_sapling",
+      "coffeecraft:green_coffee_bean",
+      "coffeecraft:roasted_coffee_bean_furnace",
+      "coffeecraft:coffee_grinder",
+      "coffeecraft:electric_grinder",
+      "coffeecraft:kettle",
+      "coffeecraft:coffee_filter",
+      "coffeecraft:pour_over",
+      "coffeecraft:empty_cup"
+    ]
+  }
+}

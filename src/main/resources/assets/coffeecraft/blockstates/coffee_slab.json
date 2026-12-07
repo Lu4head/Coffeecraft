@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "coffeecraft:block/coffee_slab"
+    },
+    "type=top": {
+      "model": "coffeecraft:block/coffee_slab_top"
+    },
+    "type=double": {
+      "model": "coffeecraft:block/coffee_planks"
+    }
+  }
+}

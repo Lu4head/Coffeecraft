@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#coffeecraft:coffee_tree_savanna",
+  "features": "coffeecraft:coffee_tree_savanna",
+  "step": "vegetal_decoration"
+}

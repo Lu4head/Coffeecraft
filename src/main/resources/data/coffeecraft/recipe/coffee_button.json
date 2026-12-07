@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "coffeecraft:coffee_planks"
+    }
+  ],
+  "result": {
+    "id": "coffeecraft:coffee_button",
+    "count": 1
+  }
+}
