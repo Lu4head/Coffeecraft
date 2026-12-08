@@ -2,37 +2,37 @@
   "cup_place": {
     "subtitle": "subtitles.coffeecraft.cup_place",
     "sounds": [
-      "coffeecraft:cup_place"
+      "coffeecraft:brewing/cup_place"
     ]
   },
   "add_grounds": {
     "subtitle": "subtitles.coffeecraft.add_grounds",
     "sounds": [
-      "coffeecraft:add_grounds"
+      "coffeecraft:brewing/add_grounds"
     ]
   },
   "pour_water": {
     "subtitle": "subtitles.coffeecraft.pour_water",
     "sounds": [
-      "coffeecraft:pour_water"
+      "coffeecraft:brewing/pour_water"
     ]
   },
   "drip": {
     "subtitle": "subtitles.coffeecraft.drip",
     "sounds": [
-      "coffeecraft:drip"
+      "coffeecraft:brewing/drip"
     ]
   },
   "ready": {
     "subtitle": "subtitles.coffeecraft.ready",
     "sounds": [
-      "coffeecraft:ready"
+      "coffeecraft:brewing/ready"
     ]
   },
   "bubble": {
     "subtitle": "subtitles.coffeecraft.bubble",
     "sounds": [
-      "coffeecraft:bubble"
+      "coffeecraft:brewing/bubble"
     ]
   }
 }

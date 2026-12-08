@@ -1,6 +1,8 @@
 package com.mod.coffeecraft.coffee.grinding;
 
 import com.mod.coffeecraft.registry.ModCoffee;
+import com.mod.coffeecraft.registry.ModGrinders;
+import com.mod.coffeecraft.registry.ModRoaster;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -20,6 +22,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public abstract class GrinderBlockEntity extends BlockEntity {
     private final ItemStackHandler inventory;
     protected int progress;
+    private GrindSetting setting = GrindSetting.MEDIUM;
     private long clientAnimationStart = Long.MIN_VALUE;
 
     @Override
@@ -61,6 +64,17 @@ public abstract class GrinderBlockEntity extends BlockEntity {
 
     public abstract void serverTick(BlockState state);
 
+    public GrindSetting setting() {
+        return setting;
+    }
+
+    public void cycleSetting() {
+        if (beans() == 0) {
+            setting = setting.next();
+            setChanged();
+        }
+    }
+
     public int beans() {
         return inventory.getStackInSlot(0).getCount();
     }
@@ -98,10 +112,16 @@ public abstract class GrinderBlockEntity extends BlockEntity {
 
     // Gasta 1 grão e solta 1 pó: no baú/funil de baixo, se houver; senão, na frente.
     protected void grindOne(BlockState state) {
-        if (level == null || inventory.extractItem(0, 1, false).isEmpty()) {
+        if (level == null) {
+            return;
+        }
+        ItemStack bean = inventory.extractItem(0, 1, false);
+        if (bean.isEmpty()) {
             return;
         }
         ItemStack ground = new ItemStack(ModCoffee.GROUND_COFFEE.get());
+        ground.copyFrom(bean, ModRoaster.ROAST_PROFILE.get());
+        ground.set(ModGrinders.GRIND_SETTING, setting);
         IItemHandler below = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.below(), Direction.UP);
         if (below != null) {
             ground = ItemHandlerHelper.insertItem(below, ground, false);
@@ -151,6 +171,7 @@ public abstract class GrinderBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.put("beans", inventory.serializeNBT(registries));
         tag.putInt("progress", progress);
+        tag.putString("grind_setting", setting.getSerializedName());
     }
 
     @Override
@@ -158,5 +179,6 @@ public abstract class GrinderBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("beans"));
         progress = tag.getInt("progress");
+        setting = GrindSetting.CODEC.byName(tag.getString("grind_setting"), GrindSetting.MEDIUM);
     }
 }

@@ -2,8 +2,10 @@ package com.mod.coffeecraft.registry;
 
 import com.mod.coffeecraft.CoffeeCraft;
 import com.mod.coffeecraft.coffee.grinding.ElectricGrinderBlockEntity;
+import com.mod.coffeecraft.coffee.grinding.GrindSetting;
 import com.mod.coffeecraft.coffee.grinding.GrinderBlock;
 import com.mod.coffeecraft.coffee.grinding.ManualGrinderBlockEntity;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
@@ -23,6 +25,10 @@ public class ModGrinders {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CoffeeCraft.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CoffeeCraft.MODID);
     public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CoffeeCraft.MODID);
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, CoffeeCraft.MODID);
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GrindSetting>> GRIND_SETTING =
+            COMPONENTS.register("grind_setting", () -> DataComponentType.<GrindSetting>builder()
+                    .persistent(GrindSetting.CODEC).build());
 
     // o manual mantém o nome do moedor antigo, então a receita continua valendo
     public static final DeferredBlock<GrinderBlock> MANUAL = BLOCKS.register("coffee_grinder", () -> new GrinderBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion(), false));
@@ -38,6 +44,7 @@ public class ModGrinders {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         TYPES.register(modEventBus);
+        COMPONENTS.register(modEventBus);
         modEventBus.addListener(ModGrinders::addToTab);
         modEventBus.addListener(ModGrinders::capabilities);
     }

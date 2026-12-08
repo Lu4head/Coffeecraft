@@ -5,7 +5,7 @@ Comece pela etapa que a tarefa afeta. As páginas abaixo descrevem comportamento
 | Etapa | O que encontrar |
 | --- | --- |
 | [Cultivo e obtenção](cultivation.md) | Árvores no Overworld, colheita, mudas, madeira e grãos em baús. |
-| [Beneficiamento e moagem](processing.md) | Receitas da fruta ao grão torrado, moedor manual e moedor elétrico por redstone. |
-| [Preparo e consumo](brewing.md) | Água quente, montagem do coador, recuperação de insumos e consumo da xícara. |
+| [Beneficiamento e moagem](processing.md) | Receitas da fruta ao grão verde, torra convencional ou por perfil e moagem manual ou elétrica. |
+| [Preparo e consumo](brewing.md) | Coado, expresso comum e premium, recuperação de insumos, serviço e consumo por goles. |
 
-Os demais métodos de preparo, o torrador com perfis, os recipientes adicionais, o escritório, o ritual, Coffeeland e as integrações opcionais estão no [design e roteiro](../design-coffeecraft.md).
+O [design e roteiro](../design-coffeecraft.md) descreve a prensa francesa, a cafeteira italiana, o ritual da cafeteria, Coffeeland e as integrações opcionais.

@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "coffeecraft:block/coffee_grinder_body"
+      "model": "coffeecraft:block/grinding/coffee_grinder_body"
     },
     "facing=east": {
-      "model": "coffeecraft:block/coffee_grinder_body",
+      "model": "coffeecraft:block/grinding/coffee_grinder_body",
       "y": 90
     },
     "facing=south": {
-      "model": "coffeecraft:block/coffee_grinder_body",
+      "model": "coffeecraft:block/grinding/coffee_grinder_body",
       "y": 180
     },
     "facing=west": {
-      "model": "coffeecraft:block/coffee_grinder_body",
+      "model": "coffeecraft:block/grinding/coffee_grinder_body",
       "y": 270
     }
   }

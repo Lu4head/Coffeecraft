@@ -15,11 +15,4 @@ Crie mundos descartáveis para verificações que alterem blocos, saves ou dimen
 
 ## Manutenção da documentação
 
-| Mudança | Onde revisar |
-| --- | --- |
-| Fluxo, regra ou disponibilidade de uma mecânica | Guia da [mecânica](../gameplay/README.md), roteiro e especificação aplicável |
-| Registro, caminho, estado salvo ou divisão cliente/servidor | [Referências técnicas](../README.md#entradas-por-tarefa) e guia da mecânica |
-| Comando, ambiente, testes ou diagnósticos | Este guia, [Testes](testing.md) ou [Logs e desempenho](logging.md) |
-| Criação ou movimentação de páginas | Índices, links relativos e âncoras afetados |
-
-Descreva o comportamento onde ele é mantido e use links nas demais páginas. Diferencie proposta, código identificado e comportamento validado. Em mudanças documentais, confira caminhos, âncoras, nomes de tarefas e afirmações contra as fontes.
+Revise a documentação afetada em cada implementação e entregue as correções junto do código. O [guia de documentação](documentation.md) define onde registrar cada assunto, como escrever os guias e quando criar, dividir ou substituir uma página.

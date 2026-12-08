@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "coffeecraft:electric_grinder"
+    "coffeecraft:espresso_machine",
+    "coffeecraft:electric_grinder",
+    "coffeecraft:roaster"
   ]
 }

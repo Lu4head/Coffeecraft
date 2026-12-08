@@ -19,14 +19,13 @@ Prefira o ponto de extensão mais próximo da mecânica. Use o método de intera
 
 ## Limites entre funcionalidades
 
-O pacote `coffee` reúne o fluxo atual, com [guias por mecânica](../gameplay/README.md). Escritório, ritual e Coffeeland pertencem ao [roteiro](../design-coffeecraft.md). A divisão de responsabilidades prevista para essa integração é a seguinte.
+O pacote `coffee` reúne o fluxo atual. A divisão de responsabilidades abaixo inclui o planejamento do ritual da cafeteria e da travessia. [Guias por mecânica](../gameplay/README.md) · [Ritual e travessia](../design-coffeecraft.md#o-descafeinado-da-casa)
 
 - **Cafés e preparo.** O pacote `coffee` cuida do cafeeiro, das estações e das bebidas. O produto final é um item que outras mecânicas podem reconhecer.
-- **Escritório.** O pacote `furniture` cuida dos blocos de mobiliário, do assento e da ocupação da poltrona. O ritual consulta a ocupação válida por essa funcionalidade.
-- **Ritual.** O pacote `ritual` verifica condições de fim de expediente e abre a entrada. Ele usa a bebida consumida e o estado do escritório, e chama a travessia quando o jogador entra no portal.
-- **Coffeeland.** O pacote `coffeeland` cuida do destino dimensional, da chegada segura e do retorno. A geração do mundo começa em recursos de dados, com classes Java quando houver comportamento próprio.
+- **Ritual.** O pacote `ritual` verifica a bebida, a presença na cafeteria e o horário no último gole. O servidor conduz a sequência de punição e solicita a travessia.
+- **Coffeeland.** O pacote `coffeeland` resolve a cafeteria correspondente, a chegada segura, a liberação individual da saída e o retorno à origem. A geração do mundo começa em recursos de dados, com classes Java quando houver comportamento próprio.
 
-O fluxo esperado vai da conclusão do consumo à avaliação do ritual, e da travessia à transição de dimensão. A receita da máquina decide qual bebida foi produzida. O ritual decide se aquela bebida e o ambiente permitem abrir a entrada. A travessia resolve o destino. Mantenha essas decisões em seus respectivos pacotes para poder evoluir preparo e geração de mundo de forma independente.
+O serviço de bebidas comunica o fim do consumo ao ritual. A travessia administra o destino e o retorno de cada jogador. Mantenha essas decisões em seus respectivos pacotes para poder evoluir preparo e geração de mundo de forma independente.
 
 ## Cliente e servidor
 
@@ -38,9 +37,9 @@ O fluxo esperado vai da conclusão do consumo à avaliação do ritual, e da tra
 
 | Informação | Onde guardar | Exemplo |
 | --- | --- | --- |
-| Propriedades simples de um bloco | `BlockState` | Orientação da poltrona, estágio do fruto na folha e torrador ligado. |
+| Propriedades simples de um bloco | `BlockState` | Estágio do fruto na folha e faixa atual do torrador. |
 | Estado de uma estação por posição | `BlockEntity` | Inventário e progresso do torrador. |
-| Propriedade que acompanha uma pilha | `DataComponentType` quando o ID do item for insuficiente | Perfil de torra preservado quando os grãos são moídos. |
+| Propriedade que acompanha uma pilha | `DataComponentType` quando o ID do item for insuficiente | Perfil dos grãos retirados do torrador. |
 | Registro persistente consultado entre dimensões | `SavedData` no Overworld para o caso de retorno | Origem da viagem de cada jogador, indexada por UUID. |
 | Conteúdo ajustável | Recursos de dados do jogo | Receitas, tags, loot, avanços, biomas e configuração de dimensão. |
 
@@ -50,6 +49,8 @@ Preserve IDs como `coffeecraft:coffeeland` após publicá-los. Mundos salvos e d
 
 ## Exemplo de divisão do torrador
 
-`RoasterBlock` recebe o clique e identifica a instância alvo. `RoasterBlockEntity` possui o lote e aplica regras de inserção, progresso e retirada. Se as faixas de torra precisarem ser usadas por mais de uma estação ou forem complexas o suficiente para teste isolado, um `RoastProfile` ou uma classe de cálculo pode receber o progresso como valor e devolver o perfil. Uma futura `RoasterScreen` mostra o estado recebido do servidor. O primeiro torrador cabe nessas responsabilidades sem precisar de uma hierarquia de máquinas.
+`RoasterBlock` recebe a interação. `RoasterBlockEntity` guarda os grãos, o combustível e os ticks ativos. A cada mudança de faixa, atualiza a pilha no próprio slot. O `RoasterMenu` compartilha esse inventário com o servidor e sincroniza as pilhas, os ticks ativos e o calor com a tela. O cliente lê essa mesma faixa do estado sincronizado do bloco para desenhar o modelo e mostrar o nome perto da mira.
+
+`EspressoMachineBlockEntity` persiste a fase, o regulador, os insumos e o recipiente. O servidor resolve a qualidade pelo tick ativo em que recebe a parada e entrega a dose na mesma transição, ou guarda o resultado até receber um recipiente compatível. O cliente recebe fase, posição do ponteiro e motivo do resultado pelo pacote de atualização do bloco. [Preparo de expresso](../gameplay/brewing.md#como-preparar-expresso)
 
 Consulte [Testes](../development/testing.md) para validar mudanças nessas fronteiras e [Logs e desempenho](../development/logging.md) para diagnosticar falhas, ticks lentos e travessias.

@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "coffeecraft:block/coffee_log"
+      "model": "coffeecraft:block/coffee_wood/coffee_log"
     },
     "axis=z": {
-      "model": "coffeecraft:block/coffee_log_horizontal",
+      "model": "coffeecraft:block/coffee_wood/coffee_log_horizontal",
       "x": 90
     },
     "axis=x": {
-      "model": "coffeecraft:block/coffee_log_horizontal",
+      "model": "coffeecraft:block/coffee_wood/coffee_log_horizontal",
       "x": 90,
       "y": 90
     }

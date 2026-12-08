@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "coffeecraft:block/coffee_sapling"
+      "model": "coffeecraft:block/cultivation/coffee_sapling"
     }
   }
 }

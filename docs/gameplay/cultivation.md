@@ -10,6 +10,7 @@ A geração usa três grupos de biomas no Overworld. As tags incluem selva, selv
 | --- | --- |
 | Maturação, colheita e farinha de osso | [CoffeeLeavesBlock](../../src/main/java/com/mod/coffeecraft/coffee/cultivation/CoffeeLeavesBlock.java) |
 | Blocos e muda | [ModCoffeeWood](../../src/main/java/com/mod/coffeecraft/registry/ModCoffeeWood.java) e [receita da muda](../../src/main/resources/data/coffeecraft/recipe/coffee_sapling.json) |
+| Modelos de bloco | [Cafeeiro](../../src/main/resources/assets/coffeecraft/models/block/cultivation/) e [madeira](../../src/main/resources/assets/coffeecraft/models/block/coffee_wood/) |
 | Geração | [Features](../../src/main/resources/data/coffeecraft/worldgen/), [tags de bioma](../../src/main/resources/data/coffeecraft/tags/worldgen/biome/) e [modificadores](../../src/main/resources/data/coffeecraft/neoforge/biome_modifier/) |
 | Grãos em baús | [Modificador de loot](../../src/main/resources/data/coffeecraft/loot_modifiers/fresh_coffee_in_chests.json) e [tabela](../../src/main/resources/data/coffeecraft/loot_table/chests/fresh_coffee_beans.json) |
 

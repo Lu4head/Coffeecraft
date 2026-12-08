@@ -17,9 +17,11 @@ Inclua a operação, a fase e o resultado. Acrescente, quando ajudar, lado lógi
 
 ## Ativar e desativar o debug
 
-**Estado atual.** O `build.gradle` configura `logLevel = org.slf4j.event.Level.DEBUG` para os ambientes lançados pelo ModDevGradle. Ajuste esse nível para `INFO` ou `DEBUG` ao investigar no ambiente de desenvolvimento. O mod ainda precisa implementar seu próprio controle de debug. [Build do Coffeecraft](../../build.gradle) · [ModDevGradle — configurações de execução](https://github.com/neoforged/ModDevGradle#runs)
+O torrador registra uma linha por mudança de faixa quando a JVM do servidor usa `-Dcoffeecraft.debug=true` e o logger aceita `DEBUG`. A mensagem inclui posição, faixa, quantidade de grãos e ticks ativos. O modo vem desligado por padrão. [Implementação do torrador](../../src/main/java/com/mod/coffeecraft/coffee/roasting/RoasterBlockEntity.java)
 
-**Contrato para a implementação.** O debug do Coffeecraft deve vir desligado por padrão e ser ativável por processo, em cliente e servidor dedicado, sem recompilar. Use a propriedade de JVM `-Dcoffeecraft.debug=true` ao implementá-lo. Omitir a propriedade ou defini-la como `false` deve desativar o debug na próxima inicialização. O logger da instância também precisa aceitar o nível `DEBUG` para emitir essas mensagens. Mantenha `WARN` e `ERROR` independentes da opção. Ao implementar o controle, registre o modo de acioná-lo no launcher, no servidor e nas execuções do wrapper.
+A máquina de expresso usa a mesma opção para registrar início e conclusão, com dimensão, posição, ticks ativos, fase e motivo do resultado. [Implementação da máquina](../../src/main/java/com/mod/coffeecraft/coffee/espresso/EspressoMachineBlockEntity.java)
+
+Em um mundo local, acrescente a propriedade aos argumentos de JVM do perfil no launcher. Em servidor dedicado, acrescente-a ao `user_jvm_args.txt` da instalação NeoForge. Pelo wrapper, use `systemProperty 'coffeecraft.debug', 'true'` na configuração de execução desejada em `neoForge.runs`. As execuções de desenvolvimento já usam nível `DEBUG`. Remova a propriedade ou defina-a como `false` e reinicie o processo para desativar. Mantenha `WARN` e `ERROR` independentes dessa opção. [Build do Coffeecraft](../../build.gradle)
 
 Para investigar a execução atual, comece por `logs/latest.log` na pasta da instância e consulte `logs/debug.log` quando estiver disponível. Nas execuções padrão do wrapper, a pasta da instância é `run/`. Em multiplayer, consulte primeiro os logs do servidor para alterações de mundo ou inventário, e os do cliente para problemas de tela, som ou renderização.
 

@@ -1,8 +1,12 @@
 package com.mod.coffeecraft.coffee.brewing;
 
+import com.mod.coffeecraft.coffee.drink.DrinkPortion;
+import com.mod.coffeecraft.coffee.grinding.GrindSetting;
+import com.mod.coffeecraft.coffee.grinding.GroundCoffeeItem;
 import com.mod.coffeecraft.registry.ModCoffee;
 import com.mod.coffeecraft.registry.ModKettle;
 import com.mod.coffeecraft.registry.ModSounds;
+import com.mod.coffeecraft.registry.ModRoaster;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -19,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -26,14 +31,19 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class PourOverBlock extends Block {
-    private static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
+public final class PourOverBlock extends Block implements EntityBlock {
+    static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 11, 13);
     private static final int BREW_TICKS = 120;
 
     public PourOverBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(STAGE, Stage.EMPTY));
+    }
+
+    @Override
+    public PourOverBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new PourOverBlockEntity(pos, state);
     }
 
     @Override
@@ -51,12 +61,27 @@ public final class PourOverBlock extends Block {
             Player player, InteractionHand hand, BlockHitResult hit) {
         Stage stage = state.getValue(STAGE);
         if (stage == Stage.EMPTY && stack.is(ModCoffee.EMPTY_CUP.get())) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof PourOverBlockEntity brewer) {
+                brewer.reserveCup(stack);
+            }
             return insert(stack, state, level, pos, player, Stage.CUP, ModSounds.CUP_PLACE.get());
         }
         if (stage == Stage.CUP && stack.is(ModCoffee.COFFEE_FILTER.get())) {
             return insert(stack, state, level, pos, player, Stage.FILTERED, ModSounds.ADD_GROUNDS.get());
         }
         if (stage == Stage.FILTERED && stack.is(ModCoffee.GROUND_COFFEE.get())) {
+            if (GroundCoffeeItem.settingOf(stack) != GrindSetting.MEDIUM) {
+                if (!level.isClientSide) {
+                    player.displayClientMessage(Component.translatable("message.coffeecraft.pour_over.medium_required"), true);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            if (!level.isClientSide) {
+                if (!(level.getBlockEntity(pos) instanceof PourOverBlockEntity brewer)) {
+                    return ItemInteractionResult.FAIL;
+                }
+                brewer.reserve(stack);
+            }
             return insert(stack, state, level, pos, player, Stage.GROUNDS, ModSounds.ADD_GROUNDS.get());
         }
         if (stage == Stage.GROUNDS && stack.is(ModKettle.HOT_ITEM.get())) {
@@ -108,12 +133,21 @@ public final class PourOverBlock extends Block {
         if (stage == Stage.EMPTY) {
             return;
         }
-        giveOrDrop(level, pos, player, new ItemStack(stage == Stage.READY ? ModCoffee.COFFEE_CUP.get() : ModCoffee.EMPTY_CUP.get()));
+        ItemStack cup = level.getBlockEntity(pos) instanceof PourOverBlockEntity brewer
+                ? brewer.takeCup() : new ItemStack(ModCoffee.EMPTY_CUP.get());
+        if (stage == Stage.READY) {
+            cup = DrinkPortion.BREWED.serveOne(cup).orElseThrow().vessel();
+        }
+        if (stage == Stage.READY && level.getBlockEntity(pos) instanceof PourOverBlockEntity brewer) {
+            cup.copyFrom(brewer.takeGrounds(), ModRoaster.ROAST_PROFILE.get());
+        }
+        giveOrDrop(level, pos, player, cup);
         if (stage == Stage.FILTERED || stage == Stage.GROUNDS) {
             giveOrDrop(level, pos, player, new ItemStack(ModCoffee.COFFEE_FILTER.get()));
         }
         if (stage == Stage.GROUNDS) {
-            giveOrDrop(level, pos, player, new ItemStack(ModCoffee.GROUND_COFFEE.get()));
+            ItemStack saved = level.getBlockEntity(pos) instanceof PourOverBlockEntity brewer ? brewer.takeGrounds() : ItemStack.EMPTY;
+            giveOrDrop(level, pos, player, saved.isEmpty() ? new ItemStack(ModCoffee.GROUND_COFFEE.get()) : saved);
         }
     }
 
@@ -153,7 +187,7 @@ public final class PourOverBlock extends Block {
         }
     }
 
-    private enum Stage implements StringRepresentable {
+    enum Stage implements StringRepresentable {
         EMPTY("empty"), CUP("cup"), FILTERED("filtered"), GROUNDS("grounds"), BREWING("brewing"), READY("ready");
 
         private final String name;

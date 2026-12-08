@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "coffeecraft:block/coffee_wood/coffee_planks"
+  }
+}

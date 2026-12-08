@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "coffeecraft:block/coffee_planks",
-    "top": "coffeecraft:block/coffee_planks",
-    "side": "coffeecraft:block/coffee_planks"
-  }
-}

@@ -23,13 +23,17 @@ A árvore mostra o código atual em [`src/main/java/com/mod/coffeecraft/`](../..
 com.mod.coffeecraft
 ├── CoffeeCraft.java
 ├── client/
-│   └── grinding/
+│   ├── brewing/
+│   ├── grinding/
+│   └── roasting/
 ├── registry/
 └── coffee/
     ├── cultivation/
     ├── grinding/
+    ├── roasting/
     ├── brewing/
     │   └── BrewingGameTests.java
+    ├── espresso/
     └── drink/
 ```
 
@@ -46,9 +50,10 @@ Tanto `src/main/resources/` quanto `src/generated/resources/` usam as raízes `a
 | Caminho relativo à raiz de recursos | Conteúdo esperado |
 | --- | --- |
 | `assets/coffeecraft/lang/` | `en_us.json`, `pt_br.json` e demais traduções. |
-| `assets/coffeecraft/blockstates/` | Mapeamento de estados de blocos para modelos. |
-| `assets/coffeecraft/models/` | Modelos do mod, nas subpastas `block/` e `item/`. |
-| `assets/coffeecraft/textures/` | Texturas organizadas por uso, como `block/` e `item/`. |
+| `assets/coffeecraft/blockstates/` | Um arquivo por bloco, no caminho do ID registrado. |
+| `assets/coffeecraft/models/item/` | Modelos de inventário no caminho do ID registrado. |
+| `assets/coffeecraft/models/block/` | Modelos de bloco e peças do renderizador, agrupados por família. |
+| `assets/coffeecraft/textures/` | Texturas agrupadas por família dentro de `block/` e `item/`. |
 | `assets/coffeecraft/sounds.json` e `assets/coffeecraft/sounds/` | Declarações de sons e respectivos arquivos de áudio. |
 | `data/coffeecraft/recipe/` | Receitas do mod. |
 | `data/coffeecraft/loot_table/` | Tabelas de loot, com subpastas como `blocks/`. |
@@ -61,15 +66,23 @@ Tanto `src/main/resources/` quanto `src/generated/resources/` usam as raízes `a
 | `data/coffeecraft/structure/` | Estruturas NBT, incluindo o cenário dos [GameTests](../development/testing.md). |
 | `data/minecraft/tags/` | Inclusão de conteúdo do mod em tags vanilla. |
 
+### Convenção para recursos de cliente
+
+- Use caminhos em inglês, em minúsculas e em `snake_case`. Preserve os caminhos calculados pelo jogo a partir do ID. Por exemplo, `coffeecraft:pour_over` tem seus pontos de entrada em `blockstates/pour_over.json` e `models/item/pour_over.json`. As traduções ficam nos arquivos do idioma em `lang/`, e os eventos de áudio são declarados em `sounds.json`.
+- Agrupe modelos de bloco, texturas e arquivos de áudio pelo conteúdo a que pertencem. As famílias atuais são `brewing` (coador, chaleiras, máquina de expresso, xícaras e sons de preparo), `grinding` (moedores e pó), `cultivation` (folhas, muda e fruto), `coffee_wood` (madeira e peças de construção) e `processing` (grãos verde e torrado). Reutilize a família nos diferentes tipos de recurso e mantenha uma textura compartilhada no grupo que a define. Crie subpastas para conjuntos com várias variantes, como `coffee_wood/door/`, `coffee_wood/fence/` e `coffee_wood/trapdoor/`.
+- Use o nome do conteúdo seguido do estado ou da peça, como `pour_over_3.json` e `electric_grinder_rotor.json`. Mantenha arquivos de metadados com o recurso correspondente, como `pour_over_drip.png` e `pour_over_drip.png.mcmeta`.
+- Ao mover um arquivo, atualize as referências em blockstates, modelos (incluindo `parent` e texturas), `sounds.json` e registros no código cliente. Por exemplo, `coffeecraft:block/brewing/pour_over_0` resolve para `models/block/brewing/pour_over_0.json` quando usado como modelo. A mesma forma, quando usada como textura, resolve dentro de `textures/`, com extensão `.png`. Resource packs que sobrescrevem arquivos movidos precisam adotar os novos caminhos. [NeoForge 1.21.1 — Resource Locations](https://docs.neoforged.net/docs/1.21.1/misc/resourcelocation/)
+- Na revisão, confira se todos os caminhos alterados resolvem dentro do pacote. No cliente, recarregue os recursos com `F3 + T`, confira o log e verifique os estados afetados no mundo, os ícones no inventário, as animações e os sons aplicáveis. [Testes](../development/testing.md)
+
 ### Exemplo de localização do torrador
 
 Para `coffeecraft:roaster`, a lógica fica em `coffee.roasting`, com o ID declarado nos registros. Os caminhos dos recursos acompanham esse ID. A origem manual ou gerada depende de como cada arquivo é produzido.
 
 ```text
 assets/coffeecraft/blockstates/roaster.json
-assets/coffeecraft/models/block/roaster.json
+assets/coffeecraft/models/block/processing/roaster.json
 assets/coffeecraft/models/item/roaster.json
-assets/coffeecraft/textures/block/roaster.png
+assets/coffeecraft/models/block/processing/roaster_medium.json
 data/coffeecraft/recipe/roaster.json
 data/coffeecraft/loot_table/blocks/roaster.json
 ```

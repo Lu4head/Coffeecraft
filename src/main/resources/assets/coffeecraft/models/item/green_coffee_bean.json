@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "coffeecraft:item/green_coffee_bean"
+    "layer0": "coffeecraft:item/processing/green_coffee_bean"
   }
 }

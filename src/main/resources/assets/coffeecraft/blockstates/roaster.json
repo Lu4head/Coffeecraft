@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "coffeecraft:block/processing/roaster"
+    },
+    "stage=green": {
+      "model": "coffeecraft:block/processing/roaster_green"
+    },
+    "stage=light": {
+      "model": "coffeecraft:block/processing/roaster_light"
+    },
+    "stage=medium": {
+      "model": "coffeecraft:block/processing/roaster_medium"
+    },
+    "stage=dark": {
+      "model": "coffeecraft:block/processing/roaster_dark"
+    },
+    "stage=burnt": {
+      "model": "coffeecraft:block/processing/roaster_burnt"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "coffeecraft:block/processing/roaster",
+  "textures": { "contents": "minecraft:block/brown_terracotta" }
+}

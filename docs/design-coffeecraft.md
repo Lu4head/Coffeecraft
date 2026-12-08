@@ -1,8 +1,6 @@
 # Coffeecraft — design e roteiro de desenvolvimento
 
-O Coffeecraft é um mod para Minecraft Java 1.21.1 com NeoForge. No Overworld, o jogador aprende a produzir café da colheita à xícara. Ao tomar um café expresso premium sentado na poltrona do escritório, no fim do dia, ele abre um portal para Coffeeland. A dimensão recompensa a exploração com ingredientes e materiais que o jogador pode trazer de volta à sua cafeteria.
-
-O Tropicraft é a referência para a ideia de chegar a outro mundo por meio de um ritual cotidiano. O Coffeecraft desenvolve essa ideia com mecânicas de café, paisagens, criaturas e recursos próprios.
+O Coffeecraft é um mod para Minecraft Java 1.21.1 com NeoForge. No Overworld, o jogador aprende a produzir café da colheita à xícara. Em uma cafeteria gerada pelo mundo, a pior bebida da casa custa caro e, à meia-noite, seu último gole arrasta o jogador para Coffeeland. Lá, ele precisa explorar o bosque e preparar uma boa xícara para abrir a saída.
 
 O projeto prevê uma árvore de café frutífera, quatro métodos de preparo, quatro recipientes, moedores manual e elétrico, chaleira, impressão de estampas, o Baristinha e integrações com mods de cozinha. As regras deste roteiro descrevem a experiência desejada. O [mapa de mecânicas](gameplay/README.md) aponta para o código e os testes do protótipo atual.
 
@@ -16,13 +14,13 @@ Arvore de cafe -> fruto -> grao fresco -> secagem -> torra -> moagem
 Agua -> chaleira ou aquecimento na estacao ----------------------+
                                                                  |
                                       coado / expresso / prensa / italiana
-                                                                 |
-                                       expresso premium -> escritorio
-                                                                 |
-                                                     Coffeeland -> recursos
+
+Cafeteria do Overworld -> descafeinado a meia-noite -> cafeteria em ruinas
+                                                              |
+                                retorno <- dose local <- Bosque das Cerejas
 ```
 
-As primeiras xícaras ensinam o processo e já servem como recompensa. O primeiro expresso premium funciona como prova de que o jogador aprendeu a controlar torra e moagem. Um avanço do jogo (“Fim de expediente”) dá a pista sobre mesa, poltrona e pôr do sol. Equilibrar o preparo deve exigir que o jogador entenda o equipamento, enquanto o ritual deve exigir que ele construa um lugar onde queira voltar.
+As primeiras xícaras ensinam o processo e já servem como recompensa. A máquina básica de ferro e cobre serve expresso comum no Overworld. O primeiro premium combina a melhoria da máquina após obter um comparador com o domínio da torra, da moagem e da pressão. A viagem a Coffeeland começa ao investigar uma cafeteria gerada no Overworld e seguir a pista deixada pelos antigos clientes.
 
 ## Do cafeeiro à xícara
 
@@ -31,8 +29,8 @@ As primeiras xícaras ensinam o processo e já servem como recompensa. O primeir
 | Encontrar café | Colhe frutos das folhas de uma árvore de café silvestre. Também pode encontrar grãos frescos em baús de estruturas. | Gerar árvores nos biomas definidos e inserir grãos em tabelas de loot selecionadas. |
 | Plantar e colher | Planta uma muda de café em solo próprio para árvores. Colhe as frutas maduras diretamente das folhas e pode voltar depois para outra colheita. | Proposta de colheita por clique, com fruto visível e regeneração por ticks aleatórios. Uma receita de grão fresco para muda preserva a rota de plantio a partir dos baús. |
 | Beneficiar | Obtém grãos frescos da fruta e seca esses grãos para preparar a torra. | Usar receitas simples no protótipo. Testar a quantidade por colheita com o tempo de regeneração das folhas e o tamanho da copa. |
-| Torrar | Coloca grãos verdes e combustível no torrador. Retira os grãos na faixa clara, média ou escura. Passar da faixa escura gera grãos queimados. | `BlockEntity` com entrada, combustível, progresso e perfil atual. Mostrar o perfil por nome e cor. Ação explícita de retirada encerra o lote e entrega o resultado. Cronometrar somente durante processamento ativo em chunk carregado. |
-| Moer | Ajusta a moagem e gira a manivela do moedor manual. Com o moedor elétrico, insere os grãos, seleciona a moagem e aciona o motor. | Regras de moagem compartilhadas, preservando a torra. Travar o ajuste por lote. Proposta de usar energia no elétrico com pausa e retomada diante de interrupções. A fonte inicial de energia ainda precisa ser definida. |
+| Torrar | Coloca grãos verdes e combustível no torrador. Retira os grãos na faixa clara, média ou escura. Passar da faixa escura gera grãos queimados. | `BlockEntity` com entrada, combustível, progresso e perfil atual. Mostrar o perfil por nome e cor. O slot de grãos permite retirar parte ou todo o lote no ponto exibido. Cronometrar somente durante processamento ativo em chunk carregado. |
+| Moer | Seleciona a moagem antes de carregar os grãos. Gira a manivela do manual ou aciona o elétrico com redstone. | Ambos travam o ajuste por lote e preservam a torra. Uma fonte de energia alternativa para o elétrico segue em planejamento. |
 | Aquecer | Enche a chaleira e coloca sobre uma fonte de calor. Usa a água quente nas estações que a pedem. | Proposta de chaleira colocável com estados vazia, fria, aquecendo e quente. Começar com fogueira vanilla como fonte de calor e sinalizar o término com vapor e som. |
 
 A ordem acompanha o preparo real em linhas gerais. O jogador seca o grão fresco, torra o grão verde, mói o grão torrado e usa água quente para extrair a bebida. Mais tarde, um secador pode ganhar função própria se o tempo de secagem criar uma escolha interessante para quem cultiva vários lotes.
@@ -55,11 +53,11 @@ A ordem acompanha o preparo real em linhas gerais. O jogador seca o grão fresco
 | Estação | Interação proposta | Feedback no bloco |
 | --- | --- | --- |
 | Coador | Colocar filtro, pó de moagem média e xícara. Verter água quente da chaleira. | Fio de água, gotejamento e nível da xícara subindo. |
-| Máquina de expresso | Colocar pó fino no porta-filtro, encaixar a peça, abastecer o reservatório de água e acionar a extração. | Porta-filtro travando, vapor, som de pressão e jato curto. |
+| Máquina de expresso | Colocar pó fino no porta-filtro, abastecer, encaixar o recipiente e iniciar. Na máquina regulada, encerrar o fluxo pela posição do ponteiro. | Trava, vapor e jato curto. O mostrador marca a faixa de pressão e um som indica quando ela começa. |
 | Prensa francesa | Adicionar pó grosso e água quente. Depois da infusão, pressionar o êmbolo e servir. | Mudança de cor durante a infusão e êmbolo descendo sob comando do jogador. |
 | Cafeteira italiana | Colocar água fria na base e pó médio-fino no cesto. Fechar, colocar sobre uma fonte de calor e servir quando terminar. | Vapor, borbulhamento e som final de preparo. |
 
-- **Expresso premium.** A regra proposta continua sendo extrair pó fino de torra média na máquina. A primeira entrega do ritual usa uma dose em xícara. A máquina atende aos dois resultados, comum e premium, e indica os requisitos de cada um.
+- **Expresso premium.** Instalar uma vez na máquina o regulador feito com cobre, redstone e um comparador. O quartzo do comparador situa essa melhoria após a primeira ida ao Nether na progressão típica. Com pó fino de torra média, encerrar a extração dentro da faixa marcada rende premium. Parar cedo, tarde ou esperar o fim automático rende comum com indicação do motivo. Começar o playtest com uma faixa de 60 ticks (cerca de três segundos).
 - **Erros recuperáveis.** Pó grosso na máquina ou grão queimado no moinho deve receber feedback e ficar disponível para retirada. Uma extração em andamento tem uma única saída. Retirar itens durante o preparo deve seguir uma regra visível.
 - **Tempo de espera.** Cada faixa de torra deve durar o suficiente para ler o indicador e reagir sob latência de servidor. Começar com lotes pequenos e tempos curtos. Variar as interações de cada método para que o ritmo dependa também do que o jogador faz.
 
@@ -88,48 +86,44 @@ O servidor valida o vínculo e aplica um bônus limitado a uma estação carrega
 - **Cooking for Blockheads.** Prototipar a integração pela cozinha, começando com receitas de equipamentos e recipientes que possam ser exibidas ou fabricadas pelo fluxo suportado. Validar os pontos de extensão disponíveis na versão-alvo antes de decidir como conectar estações ou armazenagem. As interações especiais continuam nos blocos de café. [Cooking for Blockheads para NeoForge 1.21.1](https://modrinth.com/mod/cooking-for-blockheads/version/ZjiYlt4A)
 - Testar o Coffeecraft sozinho, com cada integração separada e com os dois mods juntos. Manter referências opcionais isoladas do carregamento normal.
 
-## O ritual de fim de expediente
+## O Descafeinado da Casa
 
-### O que conta como escritório
+### A cafeteria no Overworld
 
-A proposta inicial define o escritório como uma poltrona do mod com uma escrivaninha do mod próxima. Começar com até quatro blocos em distância horizontal e diferença de altura de até um bloco. O jogador deve estar montado no assento associado à poltrona, no Overworld, quando terminar de beber o expresso premium. Usar uma janela de horário do mundo de `12000` inclusivo a `14000` exclusivo no ciclo de `24000` ticks. A pista no avanço ensina a combinação e a mensagem de interação aponta a condição que falta.
+Cafeterias aparecem pelo Overworld como dungeons que o jogador pode investigar durante o dia. No balcão, uma placa anuncia o **Descafeinado da Casa** por um preço absurdo em esmeraldas. A dose é velha, requentada e vendida como luxo. Um recibo ou bilhete deixado na cozinha relata o sumiço de alguém que terminou a bebida ali à meia-noite.
 
-Medir um dia de trabalho por mineração, fabricação ou colheita acrescentaria rastreamento por jogador e faria o ritual depender do estilo de jogo. A janela do pôr do sol traduz o fim do expediente em uma regra visível. Uma alternativa para testar depois é dar ao conjunto poltrona e escrivaninha um requisito de ambiente interno, caso o mobiliário sozinho seja pouco expressivo.
+### O último gole
 
-### Abertura e travessia
-
-1. Ao terminar o último gole de uma xícara de expresso premium, o servidor confere o horário, o assento, a escrivaninha e a disponibilidade de Coffeeland. Se faltar uma condição, o jogador ainda recupera a xícara vazia. A mensagem indica o motivo.
-2. O servidor busca um espaço com piso e duas posições livres para um portal de dois blocos perto da escrivaninha. Começar pela frente da escrivaninha e verificar as demais posições adjacentes em ordem fixa. Se todas estiverem ocupadas, pedir espaço livre. O portal ocupa ar e preserva a construção do jogador.
-3. A abertura tem som próprio, partículas de vapor e textura animada. O portal fica aberto por uma janela inicial de 60 segundos de jogo e permite a passagem de outros jogadores no servidor. Um novo ritual no mesmo escritório reaproveita o portal ativo sem criar cópias ou estender a duração.
-4. Ao atravessar, cada jogador desembarca em uma clareira de chegada segura e recebe um registro próprio de retorno. O registro guarda a dimensão, a posição da poltrona e a orientação de saída. O portal de retorno na clareira permanece disponível mesmo após o fechamento do portal de entrada.
-5. A volta procura um espaço seguro perto da poltrona registrada. Se o escritório foi destruído, ficou inacessível ou o registro está ausente, o destino é uma posição segura no Overworld próxima ao ponto de reaparecimento global. Remover o registro após uma volta bem-sucedida. Adotar um intervalo curto entre travessias e desembarcar fora do volume do portal.
-
-### Regras de servidor e persistência
-
-- Implementar o assento como entidade sem renderização associada à posição da poltrona. O servidor controla ocupação, desmontagem e remoção de assentos órfãos. O jogador pode se levantar com a interação vanilla de desmontar.
-- Avaliar o ritual ao finalizar o último gole, inclusive quando o jogador começou a beber sentado e se levantou antes de terminar. O consumo da xícara produz no máximo uma tentativa de abertura.
-- Persistir a identificação e validade do portal com o bloco responsável e validar a expiração ao carregar o chunk e antes de aceitar travessia. Usar um registro persistente por jogador, indexado por UUID em `SavedData` no Overworld, para sobreviver a reconexões. Testar também morte e reaparecimento dentro de Coffeeland. [NeoForge 1.21.1 — Saved Data](https://docs.neoforged.net/docs/1.21.1/datastorage/saveddata/)
-- Usar uma política explícita de permissão para criar blocos de portal em servidores com proteção de terrenos. Validar o destino e iniciar a transição no servidor com `ServerPlayer.changeDimension(DimensionTransition)` na 1.21.1. [Mapeamentos de Minecraft 1.21.1 — ServerPlayer](https://mappings.dev/1.21.1/net/minecraft/server/level/ServerPlayer.html)
+Ao terminar a dose dentro da cafeteria, na janela da meia-noite, o jogador sofre lentidão, a visão escurece e o som de batimentos some quando a tela apaga. A sequência dura poucos segundos e termina com a travessia forçada para Coffeeland. O personagem chega com vida e inventário preservados. Quem estiver por perto no Overworld ouve a xícara bater no chão e vê o jogador desaparecer.
 
 ## Coffeeland
 
-A primeira região é o **Bosque das Cerejas**, com copas verdes e vermelhas, chão de folhas e trilhas que saem de um pequeno **Posto de Torra**. O posto funciona como área segura de chegada, abriga o portal de retorno e ensina ao jogador o que procurar na dimensão. Uma variedade local da árvore de café rende frutos e mudas que podem ser cultivadas de volta no Overworld. Seus grãos acrescentam uma bebida própria em uma atualização posterior. Um molde de estampa do bosque é uma opção de recompensa para levar para casa.
+### A cafeteria em ruínas
 
-| Camada | Primeira visita jogável | Expansão |
-| --- | --- | --- |
-| Terreno | Uma dimensão, um bioma, um conjunto pequeno de plantas e um ponto protegido de chegada. | Encostas de plantação e um rio cor de café, com terreno próprio para cada região. |
-| Exploração | Trilhas, cafeeiro silvestre e um Posto de Torra com uma pista sobre o bosque. | Fazendas abandonadas, torrefações antigas e estruturas com variedades regionais. |
-| Criaturas | Avaliar a atmosfera usando ambiente, vegetação e sons. | Uma criatura dispersora de sementes com comportamento próprio e sons originais. |
-| Retorno ao Overworld | Levar sementes e material decorativo para casa. | Desbloquear novos perfis, receitas e mobiliário com o que se encontra em Coffeeland. |
+O jogador reaparece em segurança atrás do balcão da cafeteria correspondente. A planta e os pontos de referência continuam reconhecíveis. O cardápio está caído, parte do teto cedeu, blocos da dimensão compõem o piso e as paredes, e raízes de um cafeeiro atravessam a estrutura. Pela janela ou pela abertura na parede, já se vê o **Bosque das Cerejas**, com copas verdes e vermelhas e uma trilha que parte da ruína. A cafeteria serve de abrigo e guarda as ferramentas para o desafio.
 
-Primeiro criar uma dimensão de teste de bioma único com gerador vanilla e fazer uma ida e volta em servidor dedicado. Depois introduzir a vegetação, o posto e a geração temática. A região de chegada precisa funcionar em seeds diferentes e preservar construções em visitas seguintes. O ID proposto é `coffeecraft:coffeeland`. A dimensão, o tipo de dimensão e o bioma são recursos de dados registrados, com JSON em `data/coffeecraft/dimension/`, `data/coffeecraft/dimension_type/` e `data/coffeecraft/worldgen/biome/`. [NeoForge 1.21.1 — Registries](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
+### A xícara de volta
+
+1. Seguir a trilha e colher cerejas maduras de um cafeeiro local.
+2. Voltar à cafeteria e usar as estações para beneficiar, torrar, moer e preparar a dose. Um caderno manchado no balcão orienta o preparo. No primeiro playtest, experimentar pistas de cor e aroma para comunicar a torra adequada.
+3. Servir a dose correta no mesmo balcão onde o descafeinado foi comprado. A partir daí, a porta da frente permite ao jogador voltar ao Overworld quando quiser. Uma tentativa malsucedida deixa disponíveis os meios para colher mais frutos e preparar outra dose.
+
+A primeira visita ensina a reconhecer como uma variedade de grão pede outro preparo. O jogador pode continuar explorando depois de liberar a saída e levar mudas para cultivar no Overworld. Um molde de estampa do bosque é uma opção de recompensa adicional.
+
+### Regras de travessia e questões de playtest
+
+- O servidor avalia bebida, estrutura e horário no último gole. Cada viagem registra a origem e o estado de liberação da saída por jogador. A volta procura uma posição segura na cafeteria de origem, com uma posição segura perto do ponto de reaparecimento global como alternativa se a origem estiver inacessível.
+- Testar preço, frequência das cafeterias, largura da janela e clareza das pistas. Avaliar também o ponto de reaparecimento após morte e a retomada após desconexão para manter o desafio recuperável.
+- A direção narrativa inicial deixa a causa da punição em aberto. A própria cafeteria parece reagir ao jogador.
+
+A expansão da dimensão pode acrescentar encostas de plantação, um rio cor de café, fazendas abandonadas e torrefações com variedades regionais. Uma criatura dispersora de sementes ajuda a dar vida ao bosque. Ingredientes e materiais locais podem render perfis, receitas e mobiliário próprios.
 
 ## Estrutura técnica
 
 Os guias de [arquitetura](codebase/architecture.md) e [estrutura](codebase/project-structure.md) descrevem o ciclo de vida do mod, a persistência e a organização de código e recursos. As diretrizes abaixo orientam a evolução das mecânicas.
 
-- **Registros e apresentação.** Usar os `DeferredRegister` existentes como ponto de partida. Organizar por funcionalidade à medida que surgirem cultivo, estações, mobiliário e portal. Manter renderização, modelos e telas no lado cliente. Preparar textos em `pt_br` e `en_us`. [NeoForge 1.21.1 — Registries](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
-- **Receitas e itens.** Usar itens distintos para fruto, grão fresco, grão verde, grão torrado, pó e cada tipo de recipiente. A proposta é guardar bebida, goles restantes e estampa em Data Components persistentes e sincronizados. O tipo de recipiente determina a capacidade. O perfil de torra acompanha o grão torrado e o pó. Manter receitas de bancada, tags, loot e avanços em dados. [NeoForge 1.21.1 — Data Components](https://docs.neoforged.net/docs/1.21.1/items/datacomponents/), [NeoForge 1.21.1 — Recipes](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/)
+- **Registros e apresentação.** Usar os `DeferredRegister` existentes como ponto de partida. Organizar por funcionalidade à medida que surgirem cultivo, estações, estruturas e travessia. Manter renderização, modelos e telas no lado cliente. Preparar textos em `pt_br` e `en_us`. [NeoForge 1.21.1 — Registries](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
+- **Receitas e itens.** Usar itens distintos para fruto, grão fresco, grão verde, grão torrado, pó e cada tipo de recipiente. A proposta é guardar bebida, goles restantes e estampa em Data Components persistentes e sincronizados. O tipo de recipiente determina a capacidade. O perfil de torra acompanha o grão torrado, o pó e o coado. Manter receitas de bancada, tags, loot e avanços em dados. [NeoForge 1.21.1 — Data Components](https://docs.neoforged.net/docs/1.21.1/items/datacomponents/), [NeoForge 1.21.1 — Recipes](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/)
 - **Estações.** Usar estado de bloco para direção e aparência de atividade. Usar `BlockEntity` para inventário e progresso. O servidor valida interações, insumos, espaço para saída e mudanças de fase, enquanto o cliente anima o estado sincronizado. Começar com interação direta. Compartilhar regras de água, moagem ou serviço à medida que mais estações precisem delas. [NeoForge 1.21.1 — Block Entities](https://docs.neoforged.net/docs/1.21.1/blockentities/)
 - **Recursos.** Manter modelos, texturas, sons e traduções em `src/main/resources`. Usar o diretório `src/generated/resources` já configurado para recursos produzidos pelo datagen. Incrementar as artes com cada entrega para que ela possa ser testada durante uma partida.
 
@@ -137,20 +131,35 @@ Os guias de [arquitetura](codebase/architecture.md) e [estrutura](codebase/proje
 
 Cada etapa termina com uma experiência demonstrável. No início da implementação, transforme as regras verificáveis de cada critério de aceite em testes automatizados. Na conclusão, execute pelo wrapper os casos aplicáveis e registre as verificações em jogo que completam o aceite. Inclua e verifique os [diagnósticos](development/logging.md) pertinentes a falhas, mudanças de estado e desempenho. Os [critérios de testes](development/testing.md) detalham as evidências esperadas.
 
-A primeira xícara testa a cadeia completa em uma estação. A primeira ida a Coffeeland depende da máquina de expresso e das condições do ritual. Os outros métodos, a personalização, o Baristinha e as integrações podem avançar sem bloquear essa travessia.
+A primeira xícara testa a cadeia completa em uma estação. O ritual depende do consumo por goles. O desafio em Coffeeland usa o que o jogador aprendeu sobre preparo e apresenta uma variedade local de café.
 
 | Etapa | Depende de | Entrega | Critério de aceite |
 | --- | --- | --- | --- |
 | 0. Base do mod | Template | Aba criativa, registros iniciais e conteúdo de exemplo removido. | O projeto compila e entra em um mundo local. O servidor dedicado carrega o mod. |
 | 1. Primeiro café coado | 0 | Árvore frutífera, madeira básica, grãos em baús, beneficiamento, torra inicial em forno, moedor manual, chaleira, coador animado e xícara. | Em sobrevivência, o jogador colhe e replanta a árvore, esquenta água, opera o coador e recupera a xícara depois de beber. As folhas voltam a dar fruto. |
-| 2. Expresso e serviço | 1 | Torrador com perfis, máquina de expresso animada e quatro recipientes. | A máquina produz expresso comum e premium de forma previsível. Os quatro recipientes devolvem o item vazio após exatamente 1, 2, 3 ou 4 goles. |
-| 3. Escritório e portal | 2 | Poltrona, escrivaninha, avanço, condições do ritual e portal temporário. | O portal abre após o consumo sob as condições corretas. Hora errada, bebida comum, assento vazio e área obstruída não abrem o portal. Duas pessoas podem usar o mesmo escritório seguindo a regra de ocupação. |
-| 4. Ida e volta | 0 para o protótipo técnico, 3 para integrar | Dimensão mínima e retorno persistente. | É possível ir e voltar em servidor dedicado. Reconexão, expiração do portal de entrada e remoção do escritório têm o comportamento de retorno previsto. |
-| 5. Primeira região | 4 | Bosque das Cerejas, Posto de Torra, mudas e material decorativo. | Em seeds diferentes, o jogador chega em segurança, encontra um recurso exclusivo e o leva de volta ao Overworld. |
+| 2. Expresso e serviço | 1 | Torrador com perfis, máquina de expresso, regulador de pressão e quatro recipientes. | A máquina básica produz comum com grãos da fornalha. Na máquina regulada, o jogador consegue repetir o premium controlando a extração. Os quatro recipientes devolvem o item vazio após exatamente 1, 2, 3 ou 4 goles. |
+| 3. Cafeteria e ritual | 2 para o serviço por goles | Estrutura no Overworld, Descafeinado da Casa, pistas e sequência de punição. | O último gole aciona a sequência apenas na cafeteria e na janela da meia-noite. O jogador consegue deduzir onde e quando beber pelas pistas da estrutura. |
+| 4. Ida e volta | 0 para o protótipo técnico, 3 para integrar | Dimensão mínima, cafeteria correspondente e retorno individual. | Em servidor dedicado, cada jogador chega em segurança à cafeteria correspondente e pode voltar à origem quando a saída é liberada. |
+| 5. Primeira região | 4 | Bosque das Cerejas, desafio de preparo, mudas e material decorativo. | O jogador encontra os grãos locais, consegue repetir o preparo após um erro e abre a saída ao servir a dose correta. Pode explorar antes de voltar com recursos. |
 | 6. Métodos e oficina | 2 | Prensa francesa, cafeteira italiana, moedor elétrico, família de madeira e impressora de canecas. | Cada método tem interação e animação próprias. O moedor elétrico retoma o lote após falta de energia. A caneca conserva a estampa em todo o ciclo. |
 | 7. Baristinha | 2 | Contratação, fornecimento de café, vínculo com estação e aceleração. | Uma fornalha vinculada processa mais rápido enquanto o ajudante está ativo e volta ao ritmo normal após o efeito. |
 | 8. Integrações opcionais | 1 para começar, 6 para validar o conjunto | Farmer's Delight e Cooking for Blockheads. | Os fluxos escolhidos funcionam com cada mod e com ambos. A cadeia de café também funciona com o Coffeecraft sozinho. |
 | 9. Expansão de Coffeeland | 5 | Variedades, receitas, regiões, estruturas e criaturas da dimensão. | Cada adição oferece uma razão concreta para explorar ou mudar a forma de preparar café. |
+
+### Propostas OpenSpec da etapa 2
+
+Antes da etapa 2, a mudança [Custo da primeira xícara](../openspec/changes/lower-first-cup-cost/specs/starter-coffee-equipment/spec.md) propõe reduzir a chaleira de seis para três lingotes. Com o lingote do moedor manual, os dois equipamentos passam de sete para quatro lingotes. O objetivo é preparar o coado na primeira sessão de sobrevivência.
+
+Os dois moedores preservam a torra e permitem selecionar quatro granulometrias. O elétrico usa redstone. O pó médio serve para o coado e o pó fino alimenta o porta-filtro da máquina de expresso. Consulte o [mapa de mecânicas](gameplay/README.md) para os fluxos e testes existentes.
+
+| Ordem | Mudança | Resultado a demonstrar |
+| --- | --- | --- |
+| 1 | [Torrador com perfis](../openspec/specs/coffee-roasting/spec.md) | Retirar um lote na faixa média e conservar o perfil depois de salvar. |
+| 2, após o torrador | [Ajuste de moagem](../openspec/specs/coffee-grinding/spec.md) | Dividir os grãos de mesma torra entre dois lotes e obter pó médio para o coador e fino para o expresso. |
+| Em paralelo a 1 e 2 | [Serviço por goles](../openspec/specs/drink-service/spec.md) | Servir doses sucessivas, consultar o saldo e recuperar cada recipiente no último gole. |
+| 3, após moagem e serviço | [Máquina de expresso](../openspec/specs/espresso-extraction/spec.md) | Extrair um expresso comum e um premium, repetindo a receita premium em uma xícara. |
+
+Cada mudança contém proposta, decisões de design e tarefas junto à spec. A próxima rodada de especificação pode detalhar a cafeteria e o ritual da meia-noite. A dimensão mínima pode ser prototipada em paralelo. A proposta da máquina de expresso ainda cita o ritual anterior como motivação. O roteiro atual trata o premium como conquista do preparo.
 
 ### Subtarefas da primeira entrega
 
@@ -166,14 +175,14 @@ A primeira xícara testa a cadeia completa em uma estação. A primeira ida a Co
 
 ### Subtarefas das próximas entregas
 
-- [ ] **2.1 — Torrador.** Definir persistência, combustível, faixas de torra e retirada. Verificar salvar e recarregar em cada faixa.
-- [ ] **2.2 — Máquina de expresso.** Implementar porta-filtro, abastecimento, extração animada e resultado premium. Verificar retirada, quebra, saída ocupada e operação simultânea por dois jogadores.
-- [ ] **2.3 — Recipientes.** Implementar copo, caneca e copão sobre a regra já usada pela xícara. Verificar consumo interrompido, enchimento, salvamento e retorno vazio no último gole.
-- [ ] **3.1 — Mobiliário.** Criar poltrona e escrivaninha com modelos próprios. Validar ocupação, montagem e desmontagem, morte, desconexão e quebra da poltrona.
-- [ ] **3.2 — Ritual.** Implementar pré-requisitos no término do consumo, indicação de falha, abertura em espaço livre e expiração. Validar limites do horário, desligamento do servidor com portal aberto e consumo simultâneo no mesmo escritório.
+- [x] **2.1 — Torrador.** Lotes com combustível, faixas de torra e retirada. Os GameTests cobrem a recarga em cada faixa. [Operação e validação](gameplay/processing.md#como-operar-o-torrador)
+- [ ] **2.2 — Máquina de expresso.** Fabricar a máquina básica e o regulador, montar o porta-filtro e servir expresso. Testar a parada nos limites da faixa, o encerramento automático, a troca de recipiente, a quebra e a operação simultânea.
+- [x] **2.3 — Recipientes.** Xícara, copo, caneca e copão usam o [serviço por goles](gameplay/brewing.md#serviço-por-goles), com recarga, persistência e retorno vazio no último gole.
+- [ ] **3.1 — Cafeteria do Overworld.** Gerar a estrutura, oferecer o descafeinado e incluir pistas sobre o local e o horário da travessia.
+- [ ] **3.2 — Ritual.** Validar bebida, local e horário no último gole. Testar os limites da janela, a interrupção do consumo e o consumo simultâneo.
 - [ ] **4.1 — Dimensão de teste.** Em paralelo ao trabalho nas estações, prototipar o carregamento de uma dimensão e a transição entre mundos com `DimensionTransition`. Conferir cliente local e servidor dedicado.
-- [ ] **4.2 — Vínculo e retorno.** Integrar o portal do ritual à chegada segura e ao registro de retorno. Testar dois escritórios de origem, morte, desconexão, dimensão indisponível e volta após a destruição da origem.
-- [ ] **5.1 — Geração e chegada.** Criar bioma, vegetação e clareira com Posto de Torra. Validar múltiplas seeds e confirmar que novas visitas não sobrescrevem a posição de chegada.
+- [ ] **4.2 — Vínculo e retorno.** Integrar a transição à cafeteria correspondente e ao desbloqueio individual da saída. Testar duas origens, morte, reconexão, dimensão indisponível e volta após a destruição da origem.
+- [ ] **5.1 — Bosque e desafio.** Criar bioma, vegetação, trilha e estações na cafeteria em ruínas. Validar múltiplas seeds, tentativas de preparo e visitas posteriores.
 - [ ] **5.2 — Recompensa e playtest.** Adicionar cafeeiro silvestre e material decorativo, validar cultivo de volta no Overworld e jogar a progressão completa em servidor dedicado.
 - [ ] **6.1 — Prensa francesa.** Implementar infusão, êmbolo animado e serviço manual.
 - [ ] **6.2 — Cafeteira italiana.** Implementar carregamento de água e pó, aquecimento, borbulhamento e serviço.
@@ -191,10 +200,10 @@ A primeira xícara testa a cadeia completa em uma estação. A primeira ida a Co
 
 | Pergunta | Ponto de partida | O que observar |
 | --- | --- | --- |
-| Quanto esforço deve custar o primeiro café? | Encontrar um cafeeiro frutífero em um bioma elegível ou obter grãos em baús e plantar uma muda. | Quanto tempo leva para colher os primeiros frutos, preparar uma xícara e renovar a colheita. |
+| Quanto esforço deve custar o primeiro café? | Fabricar chaleira e moedor manual com quatro lingotes ao encontrar café no Overworld. | Se o jogador conclui o coado na primeira sessão e se precisa interromper o preparo para minerar mais ferro. |
 | Os quatro métodos têm identidade? | Uma ação e um movimento reconhecíveis em cada bloco. | Se o jogador entende em que fase o preparo está e o que precisa fazer para continuar. |
 | Quanto vale dar café ao Baristinha? | Aceleração de uma fornalha por período limitado. | Se o rendimento justifica parte da produção de café em uma partida comum. |
-| Quanto controle deve haver no expresso? | Perfil de torra e moagem determinam a primeira receita premium. | Se o jogador entende por que o resultado foi comum e sabe o que ajustar na próxima tentativa. |
-| O que torna o escritório reconhecível? | Poltrona com escrivaninha por perto e o avanço dando a pista. | Se o jogador monta o espaço sozinho e encontra lugar para o portal. |
-| O portal deve convidar amigos? | Entrada temporária compartilhada e retorno individual. | Se a janela permite ao grupo se reunir e se a volta de cada pessoa continua previsível. |
+| Quanto controle deve haver no expresso? | Instalar o regulador e encerrar o fluxo na faixa de pressão usando torra média e moagem fina. | Se o jogador entende o motivo do resultado comum e consegue repetir o premium duas vezes seguidas em servidor. |
+| O jogador entende a pista do ritual? | Recibo ou bilhete na cafeteria aponta para o descafeinado, o balcão e a meia-noite. | Se o jogador descobre as condições durante a exploração e quanto tempo espera pela janela. |
+| A punição e a chegada funcionam? | Transição curta e chegada atrás do mesmo balcão, com vista para o bosque. | Se o jogador entende que sobreviveu, reconhece a cafeteria e percebe que está em outra dimensão. |
 | O que vale a primeira viagem? | Mudas do Bosque das Cerejas e um material decorativo exclusivo. | Se o jogador sai da clareira para explorar e usa o que trouxe de volta. |

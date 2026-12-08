@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "coffeecraft:block/kettle"
+      "model": "coffeecraft:block/brewing/kettle"
     }
   }
 }

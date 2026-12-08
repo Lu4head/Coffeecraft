@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "coffeecraft:item/ground_coffee"
+    "layer0": "coffeecraft:item/grinding/ground_coffee"
   }
 }

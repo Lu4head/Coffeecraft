@@ -94,21 +94,26 @@ public class GrinderBlock extends HorizontalDirectionalBlock implements EntityBl
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    // Mão vazia: gira a manivela. Shift: pega os grãos de volta.
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof GrinderBlockEntity grinder) {
             if (player.isShiftKeyDown()) {
                 grinder.returnBeans(player);
             } else if (grinder.beans() == 0) {
-                player.displayClientMessage(Component.translatable("message.coffeecraft.grinder.empty"), true);
-            } else if (electric) {
-                String key = level.hasNeighborSignal(pos) ? "message.coffeecraft.grinder.beans"
-                        : "message.coffeecraft.grinder.no_power";
-                player.displayClientMessage(Component.translatable(key, grinder.beans()), true);
-            } else if (grinder instanceof ManualGrinderBlockEntity manual) {
-                manual.turn(state);
+                grinder.cycleSetting();
+                player.displayClientMessage(Component.translatable("message.coffeecraft.grinder.selected",
+                        grinder.setting().displayName()), true);
+            } else {
+                if (grinder instanceof ManualGrinderBlockEntity manual) {
+                    manual.turn(state);
+                }
+                String key = electric && !level.hasNeighborSignal(pos) ? "message.coffeecraft.grinder.no_power"
+                        : "message.coffeecraft.grinder.beans";
+                player.displayClientMessage(Component.translatable(key, grinder.beans(), grinder.setting().displayName()), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

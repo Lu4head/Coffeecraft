@@ -1,0 +1,15 @@
+{
+  "parent": "coffeecraft:block/brewing/coffee_cup",
+  "textures": {"cup": "minecraft:block/terracotta", "particle": "minecraft:block/terracotta"},
+  "elements": [
+    {"from": [5, 0.0, 5], "to": [11, 1.2, 11], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.2, 5], "to": [11, 7.2, 6], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.2, 10], "to": [11, 7.2, 11], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.2, 6], "to": [6, 7.2, 10], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [10, 1.2, 6], "to": [11, 7.2, 10], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [11, 4.8, 7], "to": [13, 6.0, 9], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [12, 2.4, 7], "to": [13, 4.8, 9], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [11, 1.2, 7], "to": [13, 2.4, 9], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [6, 1.2, 6], "to": [10, 6.0, 10], "faces": {"north": {"texture": "#coffee"}, "south": {"texture": "#coffee"}, "east": {"texture": "#coffee"}, "west": {"texture": "#coffee"}, "up": {"texture": "#coffee"}, "down": {"texture": "#coffee"}}}
+  ]
+}

@@ -12,6 +12,8 @@ public class CoffeeCraft {
         ModCoffee.register(modBus);
         ModCoffeeWood.register(modBus);
         ModGrinders.register(modBus);
+        ModRoaster.register(modBus);
+        ModEspresso.register(modBus);
         ModKettle.register(modBus);
         ModSounds.SOUNDS.register(modBus);
     }

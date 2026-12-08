@@ -29,6 +29,8 @@ A classe `BrewingGameTests` usa a estrutura `brewing_test` para testar colheita,
 .\gradlew.bat runGameTestServer
 ```
 
+O torrador usa a mesma estrutura para validar a receita em sobrevivência, as janelas de retirada, o combustível, a recuperação do lote e a compatibilidade com grãos legados. [RoastingGameTests](../../src/main/java/com/mod/coffeecraft/coffee/roasting/RoastingGameTests.java)
+
 Em Linux e macOS, use `./gradlew runGameTestServer`. O [build do projeto](../../build.gradle) registra essa execução separadamente. A [CI](../../.github/workflows/build.yml) executa `./gradlew build`. A suíte GameTest é executada explicitamente, e o projeto ainda não tem suíte unitária configurada.
 
 ## Evidência de conclusão

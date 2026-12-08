@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "coffeecraft:block/coffee_planks"
+      "model": "coffeecraft:block/coffee_wood/coffee_planks"
     }
   }
 }

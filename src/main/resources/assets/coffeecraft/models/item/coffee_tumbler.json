@@ -1,0 +1,12 @@
+{
+  "parent": "coffeecraft:block/brewing/coffee_cup",
+  "textures": {"cup": "minecraft:block/light_blue_stained_glass", "particle": "minecraft:block/light_blue_stained_glass"},
+  "elements": [
+    {"from": [5, 0.0, 5], "to": [11, 1.8, 11], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.8, 5], "to": [11, 10.8, 6], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.8, 10], "to": [11, 10.8, 11], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [5, 1.8, 6], "to": [6, 10.8, 10], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [10, 1.8, 6], "to": [11, 10.8, 10], "faces": {"north": {"texture": "#cup"}, "south": {"texture": "#cup"}, "east": {"texture": "#cup"}, "west": {"texture": "#cup"}, "up": {"texture": "#cup"}, "down": {"texture": "#cup"}}},
+    {"from": [6, 1.8, 6], "to": [10, 9.0, 10], "faces": {"north": {"texture": "#coffee"}, "south": {"texture": "#coffee"}, "east": {"texture": "#coffee"}, "west": {"texture": "#coffee"}, "up": {"texture": "#coffee"}, "down": {"texture": "#coffee"}}}
+  ]
+}

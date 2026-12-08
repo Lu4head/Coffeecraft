@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "steel": "minecraft:block/iron_block",
+    "copper": "minecraft:block/cut_copper",
+    "dark": "minecraft:block/polished_blackstone",
+    "brass": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [4, 2, 2],
+      "to": [12, 4, 9],
+      "faces": {
+        "north": { "texture": "#steel" },
+        "south": { "texture": "#steel" },
+        "east": { "texture": "#steel" },
+        "west": { "texture": "#steel" },
+        "up": { "texture": "#steel" },
+        "down": { "texture": "#steel" }
+      }
+    },
+    {
+      "from": [5, 4, 3],
+      "to": [11, 5, 8],
+      "faces": {
+        "north": { "texture": "#dark" },
+        "south": { "texture": "#dark" },
+        "east": { "texture": "#dark" },
+        "west": { "texture": "#dark" },
+        "up": { "texture": "#dark" },
+        "down": { "texture": "#dark" }
+      }
+    },
+    {
+      "from": [7, 2, 9],
+      "to": [9, 4, 15],
+      "faces": {
+        "north": { "texture": "#copper" },
+        "south": { "texture": "#copper" },
+        "east": { "texture": "#copper" },
+        "west": { "texture": "#copper" },
+        "up": { "texture": "#copper" },
+        "down": { "texture": "#copper" }
+      }
+    }
+  ]
+}

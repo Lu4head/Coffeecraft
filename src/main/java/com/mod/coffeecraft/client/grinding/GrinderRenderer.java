@@ -85,6 +85,6 @@ public final class GrinderRenderer implements BlockEntityRenderer<GrinderBlockEn
     }
 
     private static ModelResourceLocation model(String path) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(CoffeeCraft.MODID, "block/" + path));
+        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(CoffeeCraft.MODID, "block/grinding/" + path));
     }
 }
